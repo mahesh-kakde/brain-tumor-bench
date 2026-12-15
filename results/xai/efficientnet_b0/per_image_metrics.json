@@ -5,9 +5,9 @@
     "class_idx": 0,
     "pred": 3,
     "correct": 0,
-    "del_auc": 0.0648,
-    "stab": -0.0723,
-    "elapsed_s": 1.0
+    "del_auc": 0.0726,
+    "stab": 0.9245,
+    "elapsed_s": 0.5
   },
   {
     "image": "Te-gl_10.jpg",
@@ -15,9 +15,9 @@
     "class_idx": 0,
     "pred": 0,
     "correct": 1,
-    "del_auc": 0.3794,
-    "stab": 0.9319,
-    "elapsed_s": 1.0
+    "del_auc": 0.3786,
+    "stab": 0.9311,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-gl_100.jpg",
@@ -25,9 +25,9 @@
     "class_idx": 0,
     "pred": 0,
     "correct": 1,
-    "del_auc": 0.3572,
-    "stab": 0.9597,
-    "elapsed_s": 1.0
+    "del_auc": 0.3568,
+    "stab": 0.9587,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-gl_101.jpg",
@@ -36,8 +36,8 @@
     "pred": 0,
     "correct": 1,
     "del_auc": 0.3377,
-    "stab": 0.9724,
-    "elapsed_s": 0.9
+    "stab": 0.9712,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-gl_102.jpg",
@@ -45,9 +45,9 @@
     "class_idx": 0,
     "pred": 2,
     "correct": 0,
-    "del_auc": 0.2685,
-    "stab": 0.9004,
-    "elapsed_s": 0.9
+    "del_auc": 0.2612,
+    "stab": 0.9166,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-gl_103.jpg",
@@ -55,9 +55,9 @@
     "class_idx": 0,
     "pred": 1,
     "correct": 0,
-    "del_auc": 0.2441,
-    "stab": 0.9244,
-    "elapsed_s": 0.9
+    "del_auc": 0.2431,
+    "stab": 0.9045,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-gl_104.jpg",
@@ -65,9 +65,9 @@
     "class_idx": 0,
     "pred": 0,
     "correct": 1,
-    "del_auc": 0.32,
-    "stab": 0.8513,
-    "elapsed_s": 0.8
+    "del_auc": 0.3189,
+    "stab": 0.8645,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-gl_105.jpg",
@@ -75,9 +75,9 @@
     "class_idx": 0,
     "pred": 0,
     "correct": 1,
-    "del_auc": 0.2881,
-    "stab": 0.8953,
-    "elapsed_s": 0.8
+    "del_auc": 0.2873,
+    "stab": 0.91,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-gl_106.jpg",
@@ -85,9 +85,9 @@
     "class_idx": 0,
     "pred": 1,
     "correct": 0,
-    "del_auc": 0.2809,
-    "stab": 0.9404,
-    "elapsed_s": 0.8
+    "del_auc": 0.2813,
+    "stab": 0.9517,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-gl_107.jpg",
@@ -95,9 +95,9 @@
     "class_idx": 0,
     "pred": 0,
     "correct": 1,
-    "del_auc": 0.3496,
-    "stab": 0.9342,
-    "elapsed_s": 0.9
+    "del_auc": 0.348,
+    "stab": 0.9321,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_1.jpg",
@@ -105,9 +105,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.1704,
-    "stab": 0.9499,
-    "elapsed_s": 1.0
+    "del_auc": 0.1707,
+    "stab": 0.9135,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_10.jpg",
@@ -115,9 +115,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.2199,
-    "stab": 0.8669,
-    "elapsed_s": 0.9
+    "del_auc": 0.2206,
+    "stab": 0.8641,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_100.jpg",
@@ -125,9 +125,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.1989,
-    "stab": 0.9456,
-    "elapsed_s": 0.9
+    "del_auc": 0.1988,
+    "stab": 0.9432,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_101.jpg",
@@ -135,9 +135,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.1805,
-    "stab": 0.9293,
-    "elapsed_s": 0.9
+    "del_auc": 0.1817,
+    "stab": 0.9102,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_102.jpg",
@@ -145,9 +145,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.1665,
-    "stab": 0.915,
-    "elapsed_s": 0.8
+    "del_auc": 0.1683,
+    "stab": 0.921,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_103.jpg",
@@ -155,9 +155,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.1857,
-    "stab": 0.914,
-    "elapsed_s": 1.0
+    "del_auc": 0.1848,
+    "stab": 0.9121,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_11.jpg",
@@ -165,9 +165,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.128,
-    "stab": 0.8827,
-    "elapsed_s": 0.9
+    "del_auc": 0.127,
+    "stab": 0.8655,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_12.jpg",
@@ -175,9 +175,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.1117,
-    "stab": 0.8475,
-    "elapsed_s": 0.9
+    "del_auc": 0.1119,
+    "stab": 0.8407,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_13.jpg",
@@ -185,9 +185,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.1648,
-    "stab": 0.9477,
-    "elapsed_s": 0.8
+    "del_auc": 0.1649,
+    "stab": 0.9511,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-aug-me_14.jpg",
@@ -195,9 +195,9 @@
     "class_idx": 1,
     "pred": 1,
     "correct": 1,
-    "del_auc": 0.1491,
-    "stab": 0.6322,
-    "elapsed_s": 0.8
+    "del_auc": 0.1456,
+    "stab": 0.8962,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_1.jpg",
@@ -205,9 +205,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.7757,
-    "stab": 0.9771,
-    "elapsed_s": 0.8
+    "del_auc": 0.7665,
+    "stab": 0.9824,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_10.jpg",
@@ -215,9 +215,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.5429,
-    "stab": 0.9786,
-    "elapsed_s": 0.8
+    "del_auc": 0.5424,
+    "stab": 0.9774,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_100.jpg",
@@ -225,9 +225,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.7239,
-    "stab": 0.9311,
-    "elapsed_s": 0.8
+    "del_auc": 0.7245,
+    "stab": 0.9212,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_101.jpg",
@@ -235,9 +235,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.7604,
-    "stab": 0.9511,
-    "elapsed_s": 0.9
+    "del_auc": 0.7585,
+    "stab": 0.9494,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_102.jpg",
@@ -245,9 +245,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.9122,
-    "stab": 0.9412,
-    "elapsed_s": 0.8
+    "del_auc": 0.9114,
+    "stab": 0.9476,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_103.jpg",
@@ -255,9 +255,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.6227,
-    "stab": 0.9441,
-    "elapsed_s": 0.8
+    "del_auc": 0.6194,
+    "stab": 0.9552,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_104.jpg",
@@ -265,9 +265,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.7373,
-    "stab": 0.9229,
-    "elapsed_s": 0.8
+    "del_auc": 0.7393,
+    "stab": 0.9253,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_105.jpg",
@@ -275,9 +275,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.8026,
-    "stab": 0.95,
-    "elapsed_s": 0.8
+    "del_auc": 0.8019,
+    "stab": 0.9494,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_106.jpg",
@@ -285,9 +285,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.8959,
+    "del_auc": 0.8963,
     "stab": 0.9661,
-    "elapsed_s": 0.8
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-no_107.jpg",
@@ -295,9 +295,9 @@
     "class_idx": 2,
     "pred": 2,
     "correct": 1,
-    "del_auc": 0.8517,
-    "stab": 0.9688,
-    "elapsed_s": 0.9
+    "del_auc": 0.8519,
+    "stab": 0.9685,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_1.jpg",
@@ -305,9 +305,9 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.1536,
-    "stab": 0.9643,
-    "elapsed_s": 0.9
+    "del_auc": 0.1537,
+    "stab": 0.9645,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_10.jpg",
@@ -315,9 +315,9 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.1588,
-    "stab": 0.9833,
-    "elapsed_s": 0.8
+    "del_auc": 0.1585,
+    "stab": 0.9817,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_100.jpg",
@@ -325,9 +325,9 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.1937,
-    "stab": 0.9317,
-    "elapsed_s": 0.8
+    "del_auc": 0.1934,
+    "stab": 0.9367,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_101.jpg",
@@ -335,9 +335,9 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.1837,
-    "stab": 0.9712,
-    "elapsed_s": 0.8
+    "del_auc": 0.1838,
+    "stab": 0.9743,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_102.jpg",
@@ -345,9 +345,9 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.2802,
-    "stab": 0.9592,
-    "elapsed_s": 0.9
+    "del_auc": 0.2803,
+    "stab": 0.9626,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_103.jpg",
@@ -355,9 +355,9 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.1361,
-    "stab": 0.9507,
-    "elapsed_s": 0.8
+    "del_auc": 0.1366,
+    "stab": 0.962,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_104.jpg",
@@ -365,9 +365,9 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.2162,
-    "stab": 0.9765,
-    "elapsed_s": 0.8
+    "del_auc": 0.2155,
+    "stab": 0.9728,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_105.jpg",
@@ -375,9 +375,9 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.1371,
-    "stab": 0.9689,
-    "elapsed_s": 0.9
+    "del_auc": 0.1357,
+    "stab": 0.9687,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_106.jpg",
@@ -385,9 +385,9 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.1824,
-    "stab": 0.9703,
-    "elapsed_s": 0.9
+    "del_auc": 0.1821,
+    "stab": 0.9779,
+    "elapsed_s": 0.4
   },
   {
     "image": "Te-pi_107.jpg",
@@ -395,8 +395,8 @@
     "class_idx": 3,
     "pred": 3,
     "correct": 1,
-    "del_auc": 0.1222,
-    "stab": 0.9538,
-    "elapsed_s": 0.8
+    "del_auc": 0.1217,
+    "stab": 0.9508,
+    "elapsed_s": 0.4
   }
 ]

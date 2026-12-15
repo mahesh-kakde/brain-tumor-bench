@@ -1,260 +1,644 @@
 {
-  "kaggle_train_images": 5600,
-  "figshare_images": 3064,
-  "phash_threshold": 10,
-  "exact_sha256_matches": 0,
-  "near_duplicate_pairs": 1762,
-  "exact_matches_detail": [],
-  "near_duplicates_detail": [
-    {
-      "kaggle": "glioma/Tr-gl_1013.jpg",
-      "figshare": "glioma/1848.png",
-      "phash_distance": 10
+  "kaggle_train_vs_figshare": {
+    "n_a": 5600,
+    "n_b": 3064,
+    "exact_sha256_matches": 0,
+    "exact_matches_detail": [],
+    "phash_thresholds": {
+      "le_0": {
+        "threshold": 0,
+        "pairs": 1344,
+        "same_class_pairs": 1338,
+        "cross_class_pairs": 6,
+        "unique_a": 1332,
+        "unique_a_pct": 23.79,
+        "unique_b": 1321,
+        "unique_b_pct": 43.11
+      },
+      "le_2": {
+        "threshold": 2,
+        "pairs": 1776,
+        "same_class_pairs": 1763,
+        "cross_class_pairs": 13,
+        "unique_a": 1586,
+        "unique_a_pct": 28.32,
+        "unique_b": 1599,
+        "unique_b_pct": 52.19
+      },
+      "le_4": {
+        "threshold": 4,
+        "pairs": 2437,
+        "same_class_pairs": 2392,
+        "cross_class_pairs": 45,
+        "unique_a": 1616,
+        "unique_a_pct": 28.86,
+        "unique_b": 1707,
+        "unique_b_pct": 55.71
+      },
+      "le_6": {
+        "threshold": 6,
+        "pairs": 3908,
+        "same_class_pairs": 3607,
+        "cross_class_pairs": 301,
+        "unique_a": 1754,
+        "unique_a_pct": 31.32,
+        "unique_b": 1960,
+        "unique_b_pct": 63.97
+      },
+      "le_8": {
+        "threshold": 8,
+        "pairs": 7890,
+        "same_class_pairs": 6265,
+        "cross_class_pairs": 1625,
+        "unique_a": 2210,
+        "unique_a_pct": 39.46,
+        "unique_b": 2394,
+        "unique_b_pct": 78.13
+      },
+      "le_10": {
+        "threshold": 10,
+        "pairs": 20805,
+        "same_class_pairs": 13155,
+        "cross_class_pairs": 7650,
+        "unique_a": 3205,
+        "unique_a_pct": 57.23,
+        "unique_b": 2798,
+        "unique_b_pct": 91.32
+      }
     },
-    {
-      "kaggle": "glioma/Tr-gl_1041.jpg",
-      "figshare": "glioma/2089.png",
-      "phash_distance": 10
+    "detail_threshold": 4,
+    "near_duplicates_detail": [
+      {
+        "a": "glioma/Tr-gl_1004.jpg",
+        "b": "glioma/1867.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1018.jpg",
+        "b": "glioma/2726.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1038.jpg",
+        "b": "glioma/2304.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_104.jpg",
+        "b": "glioma/2406.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1057.jpg",
+        "b": "glioma/2261.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_107.jpg",
+        "b": "glioma/2253.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1071.jpg",
+        "b": "glioma/1903.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1078.jpg",
+        "b": "glioma/2754.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1083.jpg",
+        "b": "glioma/2676.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1088.jpg",
+        "b": "glioma/2768.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1101.jpg",
+        "b": "glioma/2207.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1110.jpg",
+        "b": "glioma/2213.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1115.jpg",
+        "b": "glioma/2412.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1123.jpg",
+        "b": "glioma/2730.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1128.jpg",
+        "b": "glioma/2766.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1130.jpg",
+        "b": "glioma/2535.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1134.jpg",
+        "b": "glioma/2778.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1144.jpg",
+        "b": "glioma/2439.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_115.jpg",
+        "b": "glioma/2999.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1151.jpg",
+        "b": "glioma/2259.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1165.jpg",
+        "b": "glioma/2336.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1168.jpg",
+        "b": "glioma/2163.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1170.jpg",
+        "b": "glioma/2242.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1174.jpg",
+        "b": "glioma/848.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1176.jpg",
+        "b": "glioma/2789.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1192.jpg",
+        "b": "glioma/2816.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1193.jpg",
+        "b": "glioma/2813.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1204.jpg",
+        "b": "glioma/2735.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1209.jpg",
+        "b": "glioma/2987.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1215.jpg",
+        "b": "glioma/2601.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1221.jpg",
+        "b": "glioma/2248.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1227.jpg",
+        "b": "glioma/2827.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1229.jpg",
+        "b": "glioma/1978.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1231.jpg",
+        "b": "glioma/2133.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1236.jpg",
+        "b": "glioma/2822.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1238.jpg",
+        "b": "glioma/2260.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1243.jpg",
+        "b": "glioma/2710.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1255.jpg",
+        "b": "glioma/776.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1257.jpg",
+        "b": "glioma/2251.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1258.jpg",
+        "b": "glioma/2315.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1266.jpg",
+        "b": "glioma/893.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1273.jpg",
+        "b": "glioma/905.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_128.jpg",
+        "b": "glioma/2316.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1282.jpg",
+        "b": "glioma/2233.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1287.jpg",
+        "b": "glioma/2841.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_129.jpg",
+        "b": "glioma/2303.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1297.jpg",
+        "b": "glioma/2310.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1302.jpg",
+        "b": "glioma/2844.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1305.jpg",
+        "b": "glioma/2565.png",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1314.jpg",
+        "b": "glioma/2290.png",
+        "phash_distance": 0
+      }
+    ]
+  },
+  "kaggle_train_vs_kaggle_test": {
+    "n_a": 5600,
+    "n_b": 1600,
+    "exact_sha256_matches": 0,
+    "exact_matches_detail": [],
+    "phash_thresholds": {
+      "le_0": {
+        "threshold": 0,
+        "pairs": 698,
+        "same_class_pairs": 697,
+        "cross_class_pairs": 1,
+        "unique_a": 485,
+        "unique_a_pct": 8.66,
+        "unique_b": 370,
+        "unique_b_pct": 23.12
+      },
+      "le_2": {
+        "threshold": 2,
+        "pairs": 1380,
+        "same_class_pairs": 1375,
+        "cross_class_pairs": 5,
+        "unique_a": 777,
+        "unique_a_pct": 13.88,
+        "unique_b": 505,
+        "unique_b_pct": 31.56
+      },
+      "le_4": {
+        "threshold": 4,
+        "pairs": 2027,
+        "same_class_pairs": 2009,
+        "cross_class_pairs": 18,
+        "unique_a": 1154,
+        "unique_a_pct": 20.61,
+        "unique_b": 714,
+        "unique_b_pct": 44.62
+      },
+      "le_6": {
+        "threshold": 6,
+        "pairs": 2960,
+        "same_class_pairs": 2859,
+        "cross_class_pairs": 101,
+        "unique_a": 1711,
+        "unique_a_pct": 30.55,
+        "unique_b": 981,
+        "unique_b_pct": 61.31
+      },
+      "le_8": {
+        "threshold": 8,
+        "pairs": 4740,
+        "same_class_pairs": 4160,
+        "cross_class_pairs": 580,
+        "unique_a": 2494,
+        "unique_a_pct": 44.54,
+        "unique_b": 1248,
+        "unique_b_pct": 78.0
+      },
+      "le_10": {
+        "threshold": 10,
+        "pairs": 10024,
+        "same_class_pairs": 7130,
+        "cross_class_pairs": 2894,
+        "unique_a": 3698,
+        "unique_a_pct": 66.04,
+        "unique_b": 1431,
+        "unique_b_pct": 89.44
+      }
     },
-    {
-      "kaggle": "glioma/Tr-gl_1041.jpg",
-      "figshare": "glioma/2091.png",
-      "phash_distance": 8
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1041.jpg",
-      "figshare": "glioma/2092.png",
-      "phash_distance": 8
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1043.jpg",
-      "figshare": "glioma/1841.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "glioma/2137.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "glioma/2164.png",
-      "phash_distance": 8
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "glioma/2165.png",
-      "phash_distance": 8
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "glioma/2926.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "meningioma/506.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "meningioma/510.png",
-      "phash_distance": 8
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "meningioma/52.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "meningioma/53.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "meningioma/565.png",
-      "phash_distance": 8
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "meningioma/566.png",
-      "phash_distance": 8
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "meningioma/567.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1046.jpg",
-      "figshare": "meningioma/579.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1051.jpg",
-      "figshare": "glioma/915.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1051.jpg",
-      "figshare": "glioma/916.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1051.jpg",
-      "figshare": "glioma/917.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1071.jpg",
-      "figshare": "glioma/1946.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1088.jpg",
-      "figshare": "pituitary/1035.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1088.jpg",
-      "figshare": "pituitary/1036.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1089.jpg",
-      "figshare": "glioma/1870.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1089.jpg",
-      "figshare": "glioma/2087.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1089.jpg",
-      "figshare": "glioma/2088.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1089.jpg",
-      "figshare": "glioma/2109.png",
-      "phash_distance": 8
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1089.jpg",
-      "figshare": "glioma/2110.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1089.jpg",
-      "figshare": "glioma/2399.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1089.jpg",
-      "figshare": "glioma/2731.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1104.jpg",
-      "figshare": "pituitary/1387.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1110.jpg",
-      "figshare": "glioma/1916.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1110.jpg",
-      "figshare": "glioma/1919.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1110.jpg",
-      "figshare": "meningioma/23.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1110.jpg",
-      "figshare": "meningioma/252.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1126.jpg",
-      "figshare": "meningioma/461.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1126.jpg",
-      "figshare": "meningioma/463.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "glioma/2812.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "meningioma/596.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "pituitary/1038.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "pituitary/1663.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "pituitary/1806.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "pituitary/929.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "pituitary/931.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "pituitary/932.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "pituitary/948.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1128.jpg",
-      "figshare": "pituitary/949.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1129.jpg",
-      "figshare": "glioma/1887.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1129.jpg",
-      "figshare": "glioma/2039.png",
-      "phash_distance": 10
-    },
-    {
-      "kaggle": "glioma/Tr-gl_1129.jpg",
-      "figshare": "glioma/2040.png",
-      "phash_distance": 10
-    }
-  ]
+    "detail_threshold": 4,
+    "near_duplicates_detail": [
+      {
+        "a": "glioma/Tr-gl_1057.jpg",
+        "b": "glioma/Te-gl_311.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_1271.jpg",
+        "b": "glioma/Te-gl_169.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_361.jpg",
+        "b": "glioma/Te-gl_299.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_361.jpg",
+        "b": "glioma/Te-gl_364.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "glioma/Tr-gl_420.jpg",
+        "b": "glioma/Te-gl_233.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1044.jpg",
+        "b": "meningioma/Te-me_157.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1044.jpg",
+        "b": "meningioma/Te-me_230.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1057.jpg",
+        "b": "meningioma/Te-me_270.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1069.jpg",
+        "b": "meningioma/Te-me_2.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1069.jpg",
+        "b": "meningioma/Te-me_252.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1083.jpg",
+        "b": "meningioma/Te-me_5.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_109.jpg",
+        "b": "meningioma/Te-me_30.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1091.jpg",
+        "b": "meningioma/Te-me_95.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_110.jpg",
+        "b": "meningioma/Te-me_174.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1110.jpg",
+        "b": "meningioma/Te-me_42.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1112.jpg",
+        "b": "meningioma/Te-me_165.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1121.jpg",
+        "b": "meningioma/Te-me_86.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1122.jpg",
+        "b": "meningioma/Te-me_159.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1146.jpg",
+        "b": "meningioma/Te-me_241.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1163.jpg",
+        "b": "meningioma/Te-me_274.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1166.jpg",
+        "b": "meningioma/Te-me_31.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1168.jpg",
+        "b": "meningioma/Te-me_71.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1194.jpg",
+        "b": "meningioma/Te-me_158.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1198.jpg",
+        "b": "meningioma/Te-me_66.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1225.jpg",
+        "b": "meningioma/Te-me_39.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1249.jpg",
+        "b": "meningioma/Te-me_266.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_126.jpg",
+        "b": "meningioma/Te-me_265.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1262.jpg",
+        "b": "meningioma/Te-me_207.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1282.jpg",
+        "b": "meningioma/Te-me_125.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1285.jpg",
+        "b": "meningioma/Te-aug-me_1.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1286.jpg",
+        "b": "meningioma/Te-me_4.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1289.jpg",
+        "b": "meningioma/Te-me_285.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_1290.jpg",
+        "b": "meningioma/Te-me_37.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_131.jpg",
+        "b": "meningioma/Te-me_93.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_145.jpg",
+        "b": "meningioma/Te-me_296.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_154.jpg",
+        "b": "meningioma/Te-me_52.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_158.jpg",
+        "b": "meningioma/Te-me_231.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_167.jpg",
+        "b": "meningioma/Te-me_276.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_19.jpg",
+        "b": "meningioma/Te-me_184.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_200.jpg",
+        "b": "meningioma/Te-me_54.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_205.jpg",
+        "b": "meningioma/Te-me_232.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_238.jpg",
+        "b": "meningioma/Te-me_157.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_238.jpg",
+        "b": "meningioma/Te-me_230.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_239.jpg",
+        "b": "meningioma/Te-me_167.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_3.jpg",
+        "b": "meningioma/Te-me_195.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_330.jpg",
+        "b": "meningioma/Te-me_216.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_331.jpg",
+        "b": "meningioma/Te-me_18.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_339.jpg",
+        "b": "meningioma/Te-me_116.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_339.jpg",
+        "b": "meningioma/Te-me_235.jpg",
+        "phash_distance": 0
+      },
+      {
+        "a": "meningioma/Tr-me_36.jpg",
+        "b": "meningioma/Te-me_1.jpg",
+        "phash_distance": 0
+      }
+    ]
+  }
 }
