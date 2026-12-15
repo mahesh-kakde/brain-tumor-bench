@@ -1,6 +1,7 @@
 # env
 .env
 .venv
+venv/
 
 # py
 __pycache__/
@@ -11,8 +12,10 @@ data/kaggle/
 data/figshare/
 *.pt
 *.pth
+checkpoints/
 
 # results & paper
+AGENTS.md
 paper/
 results/paper_figures/
 results/kaggle_runs/**/*.pt
