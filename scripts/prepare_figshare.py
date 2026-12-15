@@ -19,13 +19,16 @@ def convert_mat_to_png(mat_path):
     with h5py.File(mat_path, "r") as f:
         cjdata = f["cjdata"]
         label = int(cjdata["label"][0, 0])
-        image = np.array(cjdata["image"], dtype=np.float64)
+        # matlab v7.3 hdf5 stores 2d arrays column-major; transpose for upright orientation
+        image = np.array(cjdata["image"], dtype=np.float64).T
 
     # normalize to 0-255
     min_val = image.min()
     max_val = image.max()
     if max_val > min_val:
         image = (255.0 / (max_val - min_val)) * (image - min_val)
+    else:
+        image = np.zeros_like(image)
     image = image.astype(np.uint8)
 
     class_name = LABEL_MAP.get(label)
