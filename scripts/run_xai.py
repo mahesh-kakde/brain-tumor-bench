@@ -5,28 +5,20 @@ import os
 import sys
 import json
 import time
+import argparse
 import numpy as np
 import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader
-from torchvision import models, transforms
 from PIL import Image
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT)
 
+from src.data import CLASS_NAMES, get_val_test_transforms
+from src.models import build_model
+from src.utils import set_seed
 from src.explainability import (
     get_saliency_map, overlay_heatmap, deletion_auc, perturbation_stability
 )
-
-# ─── config ───────────────────────────────────────────────────────────────────
-KAGGLE_TEST  = os.path.join(PROJECT, 'data', 'kaggle', 'Testing')
-RUNS_DIR     = os.path.join(PROJECT, 'results', 'kaggle_runs')
-XAI_DIR      = os.path.join(PROJECT, 'results', 'xai')
-CLASS_NAMES  = ['glioma', 'meningioma', 'notumor', 'pituitary']
-N_PER_CLASS  = 10    # images per class per model
-DEL_STEPS    = 10    # del-auc steps (blueprint spec)
-STAB_TRIALS  = 5     # stab trials (σ=0.02)
 
 # best checkpoint per model (by test macro f1)
 BEST_SEEDS = {
@@ -36,60 +28,55 @@ BEST_SEEDS = {
     'hybrid':          42,
 }
 
-VAL_TF = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
-])
 
-device = torch.device('cpu')
-
-
-# ─── model builders ───────────────────────────────────────────────────────────
-def load_model(model_name, seed):
-    ckpt_path = os.path.join(RUNS_DIR, model_name, f'seed_{seed}', 'best.pt')
-    if model_name == 'resnet50':
-        m = models.resnet50(weights=None)
-        m.fc = nn.Sequential(nn.Dropout(0.2), nn.Linear(2048, 4))
-    elif model_name == 'efficientnet_b0':
-        m = models.efficientnet_b0(weights=None)
-        m.classifier = nn.Sequential(nn.Dropout(0.2), nn.Linear(1280, 4))
-    elif model_name == 'vit_b16':
-        m = models.vit_b_16(weights=None)
-        m.heads.head = nn.Sequential(nn.Dropout(0.2), nn.Linear(768, 4))
-    elif model_name == 'hybrid':
-        from src.models import HybridCNNViT
-        m = HybridCNNViT()
-    ckpt = torch.load(ckpt_path, map_location='cpu')
-    m.load_state_dict(ckpt['model_state'])
-    m.eval()
-    return m
+def load_model(model_name, seed, runs_dir, device):
+    """instantiate architecture and load checkpoint weights."""
+    ckpt_path = os.path.join(runs_dir, model_name, f'seed_{seed}', 'best.pt')
+    model = build_model(model_name, num_classes=len(CLASS_NAMES), pretrained=False)
+    try:
+        ckpt = torch.load(ckpt_path, map_location='cpu', weights_only=True)
+    except TypeError:
+        ckpt = torch.load(ckpt_path, map_location='cpu')
+    model.load_state_dict(ckpt['model_state'])
+    model.to(device).eval()
+    return model
 
 
-# ─── image loader ─────────────────────────────────────────────────────────────
-def sample_test_images(n_per_class=10):
-    """returns list of (img_path, class_name, class_idx) sampled from test set."""
+def sample_test_images(test_dir, n_per_class=10):
+    """return deterministic list of (img_path, class_name, class_idx) from test set."""
     cls_to_idx = {c: i for i, c in enumerate(CLASS_NAMES)}
     samples = []
     for cls in CLASS_NAMES:
-        cls_dir = os.path.join(KAGGLE_TEST, cls)
-        files   = sorted([
+        cls_dir = os.path.join(test_dir, cls)
+        files = sorted(
             f for f in os.listdir(cls_dir)
             if os.path.isfile(os.path.join(cls_dir, f))
-        ])
-        # take first n_per_class (deterministic, no randomness needed)
+        )
         for fname in files[:n_per_class]:
             samples.append((os.path.join(cls_dir, fname), cls, cls_to_idx[cls]))
     return samples
 
 
-# ─── main loop ────────────────────────────────────────────────────────────────
 def main():
-    os.makedirs(XAI_DIR, exist_ok=True)
+    parser = argparse.ArgumentParser(description='run xai faithfulness and stability analysis')
+    parser.add_argument('--test-dir', default=os.path.join(PROJECT, 'data', 'kaggle', 'Testing'))
+    parser.add_argument('--runs-dir', default=os.path.join(PROJECT, 'results', 'kaggle_runs'))
+    parser.add_argument('--out-dir', default=os.path.join(PROJECT, 'results', 'xai'))
+    parser.add_argument('--n-per-class', type=int, default=10)
+    parser.add_argument('--del-steps', type=int, default=10)
+    parser.add_argument('--stab-trials', type=int, default=5)
+    parser.add_argument('--seed', type=int, default=42)
+    args = parser.parse_args()
+
+    set_seed(args.seed)
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    val_tf = get_val_test_transforms()
+
+    os.makedirs(args.out_dir, exist_ok=True)
     all_model_metrics = {}
-    samples = sample_test_images(N_PER_CLASS)
-    print(f'images per model: {len(samples)} ({N_PER_CLASS}/class)')
-    print(f'del-auc steps: {DEL_STEPS}   stab trials: {STAB_TRIALS}')
+    samples = sample_test_images(args.test_dir, args.n_per_class)
+    print(f'device: {device}   images per model: {len(samples)} ({args.n_per_class}/class)')
+    print(f'del-auc steps: {args.del_steps}   stab trials: {args.stab_trials}')
 
     for model_name, seed in BEST_SEEDS.items():
         t_start = time.time()
@@ -97,43 +84,40 @@ def main():
         print(f'model: {model_name}  seed={seed}')
         print(f'{"="*60}')
 
-        # output dirs
-        overlay_base = os.path.join(XAI_DIR, model_name, 'overlays')
+        overlay_base = os.path.join(args.out_dir, model_name, 'overlays')
         for cls in CLASS_NAMES:
             os.makedirs(os.path.join(overlay_base, cls), exist_ok=True)
-        metrics_path = os.path.join(XAI_DIR, model_name, 'per_image_metrics.json')
+        metrics_path = os.path.join(args.out_dir, model_name, 'per_image_metrics.json')
 
-        model = load_model(model_name, seed)
+        model = load_model(model_name, seed, args.runs_dir, device)
         per_image = []
 
         for i, (img_path, cls_name, cls_idx) in enumerate(samples):
             t0 = time.time()
 
-            # load image
-            img_pil    = Image.open(img_path).convert('RGB')
-            img_tensor = VAL_TF(img_pil).unsqueeze(0)   # (1,3,224,224)
+            img_pil = Image.open(img_path).convert('RGB')
+            img_tensor = val_tf(img_pil).unsqueeze(0).to(device)
 
-            # predicted class (may differ from true class)
             with torch.no_grad():
-                logits     = model(img_tensor)
+                logits = model(img_tensor)
                 pred_class = logits.argmax(1).item()
 
-            # saliency map
             hmap = get_saliency_map(model, model_name, img_tensor, class_idx=pred_class)
 
-            # save overlay
-            overlay  = overlay_heatmap(img_tensor, hmap)
-            fname    = os.path.splitext(os.path.basename(img_path))[0]
+            overlay = overlay_heatmap(img_tensor, hmap)
+            fname = os.path.splitext(os.path.basename(img_path))[0]
             out_path = os.path.join(overlay_base, cls_name, f'{fname}_overlay.png')
             Image.fromarray(overlay).save(out_path)
 
-            # del-auc
-            dauc = deletion_auc(model, img_tensor, hmap, pred_class,
-                                steps=DEL_STEPS, device=device)
-
-            # perturbation stability
-            stab = perturbation_stability(model, model_name, img_tensor,
-                                          n_trials=STAB_TRIALS, sigma=0.02, device=device)
+            dauc = deletion_auc(
+                model, img_tensor, hmap, pred_class,
+                steps=args.del_steps, device=device,
+            )
+            stab = perturbation_stability(
+                model, model_name, img_tensor,
+                n_trials=args.stab_trials, sigma=0.02,
+                device=device, class_idx=pred_class,
+            )
 
             elapsed = time.time() - t0
             per_image.append({
@@ -143,17 +127,15 @@ def main():
                 'pred':      pred_class,
                 'correct':   int(pred_class == cls_idx),
                 'del_auc':   round(dauc, 4),
-                'stab':      round(stab, 4) if not (stab != stab) else None,  # nan→None
+                'stab':      round(stab, 4) if not (stab != stab) else None,
                 'elapsed_s': round(elapsed, 1),
             })
             print(f'  [{i+1:02d}/{len(samples)}] {cls_name}/{fname}  '
                   f'del_auc={dauc:.4f}  stab={stab:.4f}  ({elapsed:.1f}s)')
 
-        # save per-image log
         with open(metrics_path, 'w') as f:
             json.dump(per_image, f, indent=2)
 
-        # aggregate across images (skip None stab values)
         dauc_vals = [r['del_auc'] for r in per_image]
         stab_vals = [r['stab'] for r in per_image if r['stab'] is not None]
 
@@ -166,8 +148,9 @@ def main():
                 'std':  round(float(np.std(dauc_vals)),  4),
             },
             'stab': {
-                'mean': round(float(np.mean(stab_vals)), 4) if stab_vals else None,
-                'std':  round(float(np.std(stab_vals)),  4) if stab_vals else None,
+                'mean':    round(float(np.mean(stab_vals)), 4) if stab_vals else None,
+                'std':     round(float(np.std(stab_vals)),  4) if stab_vals else None,
+                'n_valid': len(stab_vals),
             },
             'total_time_min': round((time.time() - t_start) / 60, 1),
         }
@@ -175,11 +158,10 @@ def main():
 
         print(f'\n  del_auc: {agg["del_auc"]["mean"]:.4f} +/- {agg["del_auc"]["std"]:.4f}')
         if stab_vals:
-            print(f'  stab:    {agg["stab"]["mean"]:.4f} +/- {agg["stab"]["std"]:.4f}')
+            print(f'  stab:    {agg["stab"]["mean"]:.4f} +/- {agg["stab"]["std"]:.4f} (n={len(stab_vals)})')
         print(f'  time:    {agg["total_time_min"]:.1f} min')
 
-    # save summary
-    summary_path = os.path.join(XAI_DIR, 'xai_summary.json')
+    summary_path = os.path.join(args.out_dir, 'xai_summary.json')
     with open(summary_path, 'w') as f:
         json.dump(all_model_metrics, f, indent=2)
 
@@ -189,11 +171,13 @@ def main():
     for name, m in all_model_metrics.items():
         da = m['del_auc']
         st = m['stab']
-        print(f'  {name:20s}  del_auc={da["mean"]:.4f}+/-{da["std"]:.4f}  '
-              f'stab={st["mean"]:.4f}+/-{st["std"]:.4f}' if st['mean'] else
-              f'  {name:20s}  del_auc={da["mean"]:.4f}+/-{da["std"]:.4f}  stab=N/A')
+        if st['mean'] is not None:
+            print(f'  {name:20s}  del_auc={da["mean"]:.4f}+/-{da["std"]:.4f}  '
+                  f'stab={st["mean"]:.4f}+/-{st["std"]:.4f} (n={st["n_valid"]})')
+        else:
+            print(f'  {name:20s}  del_auc={da["mean"]:.4f}+/-{da["std"]:.4f}  stab=N/A')
 
-    print(f'\nresults saved to {XAI_DIR}')
+    print(f'\nresults saved to {args.out_dir}')
 
 
 if __name__ == '__main__':
