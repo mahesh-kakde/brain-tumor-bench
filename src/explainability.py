@@ -174,28 +174,22 @@ def rollout_to_224(heatmap_small):
 def get_saliency_map(model, model_name, img_tensor, class_idx=None):
     """
     returns a (224, 224) numpy heatmap in [0, 1].
-    grad-cam for cnn-based models, attention rollout for vit/hybrid.
+    grad-cam for cnn and hybrid models, attention rollout for vit_b16.
     """
-    if model_name in ('resnet50', 'efficientnet_b0'):
+    if model_name in ('resnet50', 'efficientnet_b0', 'hybrid'):
         layer = get_gradcam_layer(model, model_name)
-        cam   = GradCAM(model, layer)
-        hmap  = cam(img_tensor, class_idx)
-        cam.remove()
-        return hmap
+        cam = GradCAM(model, layer)
+        try:
+            return cam(img_tensor, class_idx)
+        finally:
+            cam.remove()
 
     elif model_name == 'vit_b16':
         rollout = AttentionRollout(model, model_name)
-        hmap    = rollout_to_224(rollout(img_tensor))
-        rollout.remove()
-        return hmap
-
-    elif model_name == 'hybrid':
-        # grad-cam on cnn branch (primary spatial saliency)
-        layer = get_gradcam_layer(model, model_name)
-        cam   = GradCAM(model, layer)
-        hmap  = cam(img_tensor, class_idx)
-        cam.remove()
-        return hmap
+        try:
+            return rollout_to_224(rollout(img_tensor))
+        finally:
+            rollout.remove()
 
     else:
         raise ValueError(f'unknown model: {model_name}')
@@ -228,20 +222,19 @@ def overlay_heatmap(img_tensor, heatmap, alpha=0.4):
 def deletion_auc(model, img_tensor, heatmap, class_idx, steps=10, device='cpu'):
     """
     progressively masks most-salient pixels (high → low) and measures
-    how fast the correct-class probability drops.
+    how fast the target-class probability drops.
     lower del-auc = more faithful saliency map.
     returns: float del-auc in [0, 1]
     """
     model.eval()
     flat_indices = np.argsort(heatmap.flatten())[::-1]
     n_pixels     = len(flat_indices)
-    step_size    = max(1, n_pixels // steps)
 
     probs    = []
     img_base = img_tensor.squeeze(0).clone()
 
     for step in range(steps + 1):
-        n_masked = step * step_size
+        n_masked = min(n_pixels, int(round(step * n_pixels / steps)))
         masked   = img_base.clone()
         if n_masked > 0:
             rows, cols = np.unravel_index(flat_indices[:n_masked], (224, 224))
@@ -251,17 +244,19 @@ def deletion_auc(model, img_tensor, heatmap, class_idx, steps=10, device='cpu'):
             prob  = F.softmax(logit, dim=1)[0, class_idx].item()
         probs.append(prob)
 
-    x   = np.linspace(0, 1, steps + 1)
-    auc = float(np.trapezoid(probs, x))
+    x        = np.linspace(0, 1, steps + 1)
+    trapz_fn = getattr(np, 'trapezoid', None) or np.trapz
+    auc      = float(trapz_fn(probs, x))
     return auc
 
 
 # ─── perturbation stability (stab) ────────────────────────────────────────────
 
-def perturbation_stability(model, model_name, img_tensor, n_trials=10, sigma=0.02, device='cpu'):
+def perturbation_stability(model, model_name, img_tensor, n_trials=10, sigma=0.02,
+                           device='cpu', class_idx=None):
     """
     adds gaussian noise (sigma=0.02) n_trials times, generates a saliency map
-    each time, and measures mean spearman rank correlation with the original map.
+    for a fixed target class each time, and measures mean spearman rank correlation.
     higher stab = more consistent saliency.
     returns: float mean spearman correlation in [-1, 1]
     """
@@ -269,7 +264,13 @@ def perturbation_stability(model, model_name, img_tensor, n_trials=10, sigma=0.0
     from scipy.stats import spearmanr
 
     model.eval()
-    base_hmap = get_saliency_map(model, model_name, img_tensor.to(device))
+    img_dev = img_tensor.to(device)
+    # lock target class across perturbations so decision-boundary flips don't corrupt stability
+    if class_idx is None:
+        with torch.no_grad():
+            class_idx = model(img_dev).argmax(dim=1).item()
+
+    base_hmap = get_saliency_map(model, model_name, img_dev, class_idx=class_idx)
     base_flat = base_hmap.flatten()
 
     # skip if base map is constant (undefined correlation)
@@ -280,7 +281,7 @@ def perturbation_stability(model, model_name, img_tensor, n_trials=10, sigma=0.0
     for _ in range(n_trials):
         noise      = torch.randn_like(img_tensor) * sigma
         noisy_img  = (img_tensor + noise).to(device)
-        noisy_hmap = get_saliency_map(model, model_name, noisy_img)
+        noisy_hmap = get_saliency_map(model, model_name, noisy_img, class_idx=class_idx)
         noisy_flat = noisy_hmap.flatten()
         if noisy_flat.std() < 1e-6:
             continue
