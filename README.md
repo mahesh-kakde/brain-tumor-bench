@@ -26,12 +26,12 @@ four-class classification of brain mri slices:
 | kaggle brain tumor mri | 7,200 (5,600 train + 1,600 test) | 4 | primary benchmark |
 | figshare brain tumor | 3,064 | 3 | sensitivity check only |
 
-> figshare results are sensitivity checks only — ~1,762 perceptual near-duplicate pairs exist with the kaggle training set.
+> **provenance & overlap notice:** figshare is a sensitivity check only — on upright `.png` exports, **43.1%** (`1,321 / 3,064`) of figshare images match kaggle training at `phash = 0` (`55.7%` at `dist ≤ 4`), inflating figshare accuracy to `99.27%–99.65%`. additionally, **23.1%** (`370 / 1,600`) of kaggle held-out test images match kaggle training at `phash = 0` (`44.6%` at `dist ≤ 4`).
 
-## results (kaggle held-out test set, mean ± std across 3 seeds)
+## results (kaggle held-out test set, mean ± std across 3 seeds, `n_bins=15` ece)
 | model | accuracy | macro f1 | auroc | ece | params | flops | cpu inference |
 |---|---|---|---|---|---|---|---|
-| resnet-50 | 0.9531 ± 0.0027 | 0.9522 ± 0.0026 | 0.9856 ± 0.0024 | 0.031 | 23.52M | 4.11G | 44.8ms |
+| resnet-50 | 0.9531 ± 0.0027 | 0.9522 ± 0.0026 | **0.9857 ± 0.0024** | 0.032 | 23.52M | 4.11G | 44.8ms |
 | **efficientnet-b0** | **0.9562 ± 0.0022** | **0.9554 ± 0.0023** | 0.9826 ± 0.0026 | 0.028 | **4.01M** | **0.40G** | **17.9ms** |
 | vit-b/16 | 0.9487 ± 0.0037 | 0.9476 ± 0.0038 | 0.9777 ± 0.0033 | **0.013** | 85.80M | 16.87G | 132.8ms |
 | hybrid cnn-vit | 0.9483 ± 0.0028 | 0.9470 ± 0.0028 | 0.9800 ± 0.0030 | 0.019 | 37.19M | 4.79G | 58.1ms |
@@ -71,7 +71,7 @@ brain-tumor-bench/
 ├── requirements.txt   # python dependencies
 ├── data/
 │   ├── kaggle/        # primary dataset (train + test) — gitignored
-│   ├── figshare/      # external dataset (sensitivity check)
+│   ├── figshare/      # external dataset (sensitivity check) — gitignored
 │   └── splits/        # train/val split json (seed=42)
 ├── src/               # model code, training, evaluation, xai
 │   ├── models.py      # all 4 architectures + build_model() factory
@@ -79,12 +79,14 @@ brain-tumor-bench/
 │   ├── train.py       # training loop (adamw, cosine lr, early stopping)
 │   ├── utils.py       # seeding, metrics, checkpointing, logging
 │   └── explainability.py  # grad-cam, attention rollout, del-auc, stab
-├── notebooks/         # kaggle training notebook (train_all.ipynb)
+├── notebooks/         # kaggle notebooks (train-all.ipynb, reeval-and-audit.ipynb)
 ├── results/           # all output artifacts
 │   ├── kaggle_runs/   # training logs (checkpoints gitignored — too large)
 │   ├── test_eval/     # evaluation results per model/seed
 │   ├── xai/           # heatmap overlays + xai metrics
 │   ├── plots/         # training curves + final metrics bar chart
+│   ├── audit_log.json
+│   ├── env_versions.json
 │   ├── efficiency.json
 │   └── significance.json
 └── scripts/           # utility scripts
